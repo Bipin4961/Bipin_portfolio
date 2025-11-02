@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease both;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* colorful dynamic background animation */
+.bg-dynamic {
+  /* simple black-and-white animated gradient */
+  background: linear-gradient(90deg, #000 0%, #111 25%, #fff 50%, #eee 75%, #000 100%);
+  background-size: 200% 200%;
+  animation: bgShiftBW 12s linear infinite;
+  opacity: 1;
+}
+
+@keyframes bgShiftBW {
+  0% { background-position: 0% 50%; filter: brightness(0.95); }
+  50% { background-position: 100% 50%; filter: brightness(1.05); }
+  100% { background-position: 0% 50%; filter: brightness(0.95); }
+}
